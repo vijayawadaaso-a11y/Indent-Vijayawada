@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAMPCO LOGO</title>
+<style>
+  :root{
+    --cream:#F5F7F8;
+    --cream-2:#E8EEF1;
+    --teal:#2F6475;
+    --teal-deep:#214A58;
+    --cocoa:#6B5A4A;
+    --gold:#B8893C;
+    --gold-light:#EBD9B6;
+    --sage:#557A68;
+    --sage-light:#E0EEE8;
+    --steel:#47758B;
+    --steel-light:#DCE8EC;
+    --ink:#263238;
+    --muted:#78858C;
+    --line:#D8E1E7;
+    --danger:#B34A3C;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;
+    padding-bottom:78px;
+  }
+
+  /* ---------- Unpinned Top Section (Scrolls Away) ---------- */
+  .hero-scrollable{
+    background:linear-gradient(135deg,var(--teal) 0%, var(--teal-deep) 100%);
+    color:#fff;
+    padding:12px 16px 8px 16px;
+  }
+  .hero-top{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  h1{font-size:17px; font-weight:800; margin:0; letter-spacing:.01em;}
+  .hero-sub{font-size:11px; color:#BFDCE3; margin-top:2px;}
+  .count-pill{
+    background:rgba(255,255,255,.14);
+    border-radius:20px;
+    padding:5px 11px;
+    font-size:11.5px;
+    font-weight:700;
+    white-space:nowrap;
+  }
+
+  /* ---------- High Contrast Sheet Tabs ---------- */
+  .sheet-tabs{
+    display:flex; gap:8px; margin-top:10px; overflow-x:auto; padding-bottom:4px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .sheet-tab{
+    flex:none; font-size:12px; font-weight:800; padding:8px 14px; border-radius:20px;
+    background:#183642; color:#BFDCE3; border:1.5px solid #3B6B7C;
+    cursor:pointer; white-space:nowrap; transition:all .15s ease;
+    box-shadow:0 2px 4px rgba(0,0,0,.15);
+  }
+  .sheet-tab.active{
+    background:#FFFFFF; color:var(--teal-deep); border-color:var(--gold); font-weight:900;
+    box-shadow:0 3px 8px rgba(0,0,0,.25); transform:scale(1.02);
+  }
+
+  /* ---------- STICKY Section (Stays Visible On Scroll) ---------- */
+  .sticky-controls{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:var(--teal-deep);
+    padding:8px 16px;
+    box-shadow:0 4px 10px rgba(0,0,0,.15);
+  }
+
+  .search{
+    display:flex;
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .search input{
+    flex:1;
+    border:none;
+    padding:10px 12px;
+    font-size:14px;
+    outline:none;
+    color:var(--ink);
+  }
+  .search .clear-search{
+    border:none; background:none; color:var(--muted);
+    padding:0 12px; font-size:16px; cursor:pointer;
+  }
+
+  /* ---------- Filter chips & Share Button ---------- */
+  .chips{display:flex; gap:8px; padding-top:8px; overflow-x:auto; align-items:center;}
+  .chip{
+    flex:none;
+    font-size:11.5px; font-weight:700;
+    padding:6px 12px; border-radius:20px;
+    background:#fff; border:1.4px solid var(--line); color:var(--muted);
+    cursor:pointer; white-space:nowrap;
+  }
+  .chip.active{background:var(--teal); color:#fff; border-color:var(--teal);}
+  .share-order{flex:none; margin-left:auto; font-size:11.5px;font-weight:800;padding:6px 12px;border-radius:20px;background:var(--gold);border:1.4px solid var(--gold);color:#2A1E06;cursor:pointer;white-space:nowrap;}
+  .share-order:active{transform:scale(.98);}
+
+  /* ---------- High Visibility Collapsible Party Details ---------- */
+  .party-tray {
+    margin-top:8px;
+  }
+  .tray-closed {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#FFFFFF;
+    border:1.5px solid var(--gold-light);
+    border-radius:9px;
+    padding:7px 12px;
+    cursor:pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  .tray-closed-info {
+    display:flex;
+    gap:12px;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--teal-deep);
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .edit-btn {
+    color:var(--gold);
+    font-weight:800;
+    font-size:12px;
+    white-space:nowrap;
+  }
+  .tray-open {
+    display:none;
+    gap:8px;
+    background:rgba(0, 0, 0, 0.25);
+    padding:8px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.2);
+    align-items:flex-end;
+  }
+  .order-detail{flex:1;min-width:0;}
+  .order-detail label{display:block;font-size:10px;font-weight:800;color:#BFDCE3;margin:0 0 3px 2px;text-transform:uppercase;letter-spacing:0.5px;}
+  .order-detail input{
+    width:100%;
+    height:34px;
+    border:1.5px solid #FFFFFF;
+    border-radius:8px;
+    padding:0 8px;
+    font-size:13px;
+    font-weight:600;
+    outline:none;
+    color:var(--ink);
+    background:#FFFFFF;
+    box-shadow:inset 0 1px 3px rgba(0,0,0,0.1);
+  }
+  .order-detail input:focus{border-color:var(--gold); box-shadow:0 0 0 2px rgba(184,137,60,0.4);}
+  .btn-save-tray {
+    background:var(--gold);
+    color:#2A1E06;
+    border:none;
+    padding:0 12px;
+    border-radius:8px;
+    font-weight:800;
+    font-size:14px;
+    cursor:pointer;
+    height:34px;
+    box-shadow:0 2px 4px rgba(0,0,0,0.15);
+  }
+
+  /* ---------- List ---------- */
+  .list{padding:12px 12px 12px 12px;}
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 12px 10px 12px;
+    margin-bottom:10px;
+    transition:box-shadow .15s ease, border-color .15s ease;
+  }
+  .card.active-order{border-color:var(--gold); box-shadow:0 4px 14px rgba(201,153,43,.18);}
+  .card-top{display:flex; justify-content:space-between; gap:8px;}
+  .sku-name{font-size:13.5px; font-weight:700; color:var(--ink); line-height:1.35;}
+  .sku-code{font-size:10.5px; color:var(--muted); font-family:'SFMono-Regular',Consolas,monospace; margin-top:2px;}
+  .sku-price{font-size:12.5px; color:var(--steel); font-weight:700; white-space:nowrap; margin-left:8px;}
+
+  .card-controls{
+    display:flex; align-items:center; gap:8px;
+    margin-top:10px;
+  }
+  .qty-wrap{
+    display:flex; align-items:center;
+    border:1.5px solid var(--line); border-radius:9px; overflow:hidden;
+    background:var(--cream-2);
+  }
+  .qty-wrap button{
+    border:none; background:none; width:34px; height:34px;
+    font-size:18px; font-weight:700; color:var(--teal); cursor:pointer;
+  }
+  .qty-wrap input{
+    width:44px; border:none; background:none; text-align:center;
+    font-size:14px; font-weight:700; color:var(--danger);
+    -moz-appearance:textfield;
+  }
+  .qty-wrap input::-webkit-outer-spin-button,
+  .qty-wrap input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;}
+
+  .type-toggle{
+    display:flex; border:1.5px solid var(--sage); border-radius:9px; overflow:hidden; flex:1;
+  }
+  .type-toggle button{
+    flex:1; border:none; background:#fff; padding:8px 4px;
+    font-size:12px; font-weight:700; color:var(--sage); cursor:pointer;
+  }
+  .type-toggle button.selected{background:var(--sage); color:#fff;}
+
+  .card-total{
+    margin-top:9px;
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-size:12px; color:var(--muted);
+  }
+  .card-total b{font-family:'SFMono-Regular',Consolas,monospace; font-size:14.5px; color:var(--teal-deep);}
+
+  .no-results{text-align:center; color:var(--muted); font-size:13px; padding:30px 10px;}
+
+  /* ---------- Sticky footer summary ---------- */
+  .summary{
+    position:fixed; left:0; right:0; bottom:0;
+    background:var(--teal-deep);
+    color:#fff;
+    padding:6px 16px calc(6px + env(safe-area-inset-bottom)) 16px;
+    box-shadow:0 -6px 18px rgba(0,0,0,.2);
+    z-index:30;
+  }
+  .summary-row{display:flex; justify-content:space-between; align-items:center; gap:10px;}
+  .summary-left{font-size:11px; color:#9FC0C9; line-height:1.5;}
+  .summary-left b{color:#fff; font-size:12.5px;}
+  .grand{
+    display:flex; align-items:baseline; gap:8px;
+    background:linear-gradient(135deg, var(--gold) 0%, #B9861F 100%);
+    padding:6px 12px; border-radius:8px;
+  }
+  .grand .k{font-size:10.5px; font-weight:700; color:#3A2B08; text-transform:uppercase;}
+  .grand .v{font-size:18px; font-weight:800; color:#2A1E06;}
+
+  footer.note{text-align:center; font-size:10.5px; color:var(--muted); padding:6px 16px 2px 16px;}
+</style>
+
+<style id="share-image-styles">
+#shareImageOverlay{
+  position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:100;
+  display:none; align-items:center; justify-content:center; padding:14px;
+}
+#shareImageCard{
+  background:#fff; width:min(430px,100%); max-height:92vh; overflow:auto;
+  border-radius:14px; padding:12px; box-shadow:0 10px 40px rgba(0,0,0,.3);
+}
+#shareImagePreview{display:block; width:100%; height:auto; border:1px solid #D8E1E7;}
+.share-image-actions{display:flex; gap:8px; margin-top:10px;}
+.share-image-actions button{
+  flex:1; border:0; border-radius:9px; padding:10px; font-weight:700; cursor:pointer;
+}
+#shareImageBtn{background:var(--teal);color:#fff;}
+#closeShareImage{background:var(--cream-2);color:var(--ink);}
+</style>
+</head>
+<body>
+
+  <!-- Top Banner Section (Scrolls Away Naturally) -->
+  <div class="hero-scrollable">
+    <div class="hero-top">
+      <div>
+        <h1>CAMPCO Order Calculator</h1>
+        <div class="hero-sub" id="heroSub">GST 5% applied after 2% CD, when selected</div>
+      </div>
+      <div class="count-pill" id="orderedCount">0 items</div>
+    </div>
+    
+    <!-- All Customer / Sheet Tabs (Scroll Away) -->
+    <div class="sheet-tabs" id="sheetTabs"></div>
+  </div>
+
+  <!-- Sticky Controls Section (Stays Fixed on Scroll) -->
+  <div class="sticky-controls">
+    <div class="search">
+      <input type="text" id="searchBox" placeholder="Search SKU name...">
+      <button class="clear-search" id="clearSearch">✕</button>
+    </div>
+
+    <div class="chips">
+      <div class="chip active" data-filter="all">All</div>
+      <div class="chip" data-filter="ordered">In order</div>
+      <button class="share-order" id="shareOrderBtn" type="button">↗ Share Order</button>
+    </div>
+    
+    <!-- Collapsible Party Details Tray -->
+    <div class="party-tray">
+      <!-- Closed / Single Line State -->
+      <div class="tray-closed" id="trayClosed" onclick="toggleTray(true)">
+        <div class="tray-closed-info">
+          <span id="dispParty">👤 Party: Select / Add...</span>
+          <span id="dispPlace">📍 Place...</span>
+        </div>
+        <span class="edit-btn">Edit ✎</span>
+      </div>
+
+      <!-- Open / Input State -->
+      <div class="tray-open" id="trayOpen">
+        <div class="order-detail">
+          <label for="partyName">Party Name</label>
+          <input id="partyName" type="text" maxlength="30" placeholder="Enter party name">
+        </div>
+        <div class="order-detail">
+          <label for="partyPlace">Place</label>
+          <input id="partyPlace" type="text" maxlength="15" placeholder="Enter place">
+        </div>
+        <button type="button" class="btn-save-tray" onclick="toggleTray(false)">✓</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="list" id="list"></div>
+  <div class="no-results" id="noResults" style="display:none;">Loading SKUs...</div>
+
+  <div class="summary">
+    <div class="summary-row">
+      <div class="summary-left">
+        Exact total: <b id="exactTotal">₹0.00</b><br>
+        <span id="skuLine">0 of 0 SKUs in order</span>
+      </div>
+      <div class="grand">
+        <div>
+          <div class="k">Grand Total</div>
+          <div class="v" id="grandTotal">₹0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="note">Grand Total is rounded to the nearest whole rupee (0.50 and above rounds up).</footer>
+
+<div id="shareImageOverlay">
+  <div id="shareImageCard">
+    <iframe id="shareImagePreview" title="Order summary PDF" style="width:100%;height:65vh;border:1px solid #D8E1E7;border-radius:8px;"></iframe>
+    <div class="share-image-actions">
+      <button id="shareImageBtn" type="button">Download / Share PDF</button>
+      <button id="closeShareImage" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbyU-_IO3y3-krJxaWScszf_H26cZwrZbQP2sbBpio5XbCmxFmu8AAh7iblTncvFIyQv/exec';
+
+const DEFAULT_SHEET_TABS = ['Regular', '30%', 'Semi Finished', 'WHOLESALE'];
+
+let state = [];
+let filterMode = 'all';
+let searchTerm = '';
+let activeSheetName = 'Regular';
+let isRegularSheet = true;
+
+const listEl = document.getElementById('list');
+const noResultsEl = document.getElementById('noResults');
+const sheetTabsEl = document.getElementById('sheetTabs');
+const heroSubEl = document.getElementById('heroSub');
+
+function toggleTray(open) {
+  const trayClosed = document.getElementById('trayClosed');
+  const trayOpen = document.getElementById('trayOpen');
+  const partyVal = document.getElementById('partyName').value.trim();
+  const placeVal = document.getElementById('partyPlace').value.trim();
+
+  if (open) {
+    trayClosed.style.display = 'none';
+    trayOpen.style.display = 'flex';
+  } else {
+    trayClosed.style.display = 'flex';
+    trayOpen.style.display = 'none';
+
+    document.getElementById('dispParty').innerText = partyVal ? `👤 ${partyVal}` : '👤 Party: Select / Add...';
+    document.getElementById('dispPlace').innerText = placeVal ? `📍 ${placeVal}` : '📍 Place...';
+  }
+}
+
+async function loadSheetData(sheetName = 'Regular') {
+  activeSheetName = sheetName;
+  isRegularSheet = (sheetName.toLowerCase() === 'regular' || sheetName.toLowerCase() === 'sheet1');
+  
+  renderSheetTabs();
+
+  if (isRegularSheet) {
+    heroSubEl.textContent = 'GST 5% applied after 2% CD, when selected';
+  } else {
+    heroSubEl.textContent = `Pricing sheet: ${activeSheetName} (GST 5% applied)`;
+  }
+
+  noResultsEl.style.display = 'block';
+  noResultsEl.textContent = `Loading ${activeSheetName} SKUs...`;
+  listEl.innerHTML = '';
+  
+  const cacheKey = 'campco_sheet_cache_' + sheetName.toLowerCase();
+
+  function showLoadError(message) {
+    noResultsEl.style.display = 'block';
+    noResultsEl.innerHTML = `
+      <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;max-width:420px;margin:0 auto;text-align:left;">
+        <div style="font-weight:800;color:var(--danger);margin-bottom:6px;">Unable to load live prices on this device</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.45;margin-bottom:12px;">${message}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="retryLoadBtn" style="border:0;border-radius:8px;padding:8px 14px;background:var(--teal);color:#fff;font-weight:700;cursor:pointer;">Retry</button>
+          <button type="button" id="openApiDirectBtn" style="border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--cream-2);color:var(--ink);font-weight:700;cursor:pointer;">Open API Link</button>
+          <label style="border:1px solid var(--gold);border-radius:8px;padding:8px 12px;background:var(--gold-light);color:#2A1E06;font-weight:700;cursor:pointer;">
+            Import CSV/JSON
+            <input type="file" id="importPricesFile" accept=".csv,.json,text/csv,application/json" style="display:none;">
+          </label>
+        </div>
+      </div>
+    `;
+    const retryBtn = document.getElementById('retryLoadBtn');
+    if (retryBtn) retryBtn.onclick = () => loadSheetData(sheetName);
+    const apiBtn = document.getElementById('openApiDirectBtn');
+    if (apiBtn) apiBtn.onclick = () => window.open(`${API_URL}?sheet=${encodeURIComponent(sheetName)}`, '_blank');
+    const fileInput = document.getElementById('importPricesFile');
+    if (fileInput) {
+      fileInput.onchange = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const text = String(reader.result || '').trim();
+            if (text.startsWith('[') || text.startsWith('{')) {
+              applyRows(JSON.parse(text));
+            } else {
+              const lines = text.split(/\r?\n/).filter(Boolean);
+              const rows = lines.map(line => line.split(',').map(cell => cell.replace(/^"|"$/g, '').trim()));
+              applyRows(rows);
+            }
+            heroSubEl.textContent = `Imported prices: ${file.name}`;
+          } catch (impErr) {
+            alert('Could not read imported price file.');
+          }
+        };
+        reader.readAsText(file);
+      };
+    }
+  }
+
+  function applyRows(responseData) {
+    let rows = [];
+    if (Array.isArray(responseData)) {
+      rows = responseData;
+    } else if (responseData && Array.isArray(responseData.data)) {
+      rows = responseData.data;
+      if (responseData.sheets && Array.isArray(responseData.sheets)) {
+        renderSheetTabs(responseData.sheets);
+      }
+    }
+
+    const nextState = [];
+    for (let i = 1; i < rows.length; i++) {
+      const row = rows[i];
+      if (!row || (!row[0] && !row[1])) continue;
+      const pCode = String(row[0] || '').trim();
+      const pName = String(row[1] || '').trim();
+      const pPrice = parseFloat(row[2]) || 0;
+      if (!pName) continue;
+      nextState.push({
+        code: pCode,
+        name: pName,
+        price: pPrice,
+        qty: 0,
+        type: isRegularSheet ? 'CD' : 'STD'
+      });
+    }
+    if (!nextState.length) throw new Error('Empty sheet data');
+    state = nextState;
+    try { localStorage.setItem(cacheKey, JSON.stringify(responseData)); } catch (e) {}
+    render();
+  }
+
+  function fetchViaJsonp(url) {
+    return new Promise((resolve, reject) => {
+      const cbName = 'campcoCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      const script = document.createElement('script');
+      const timer = setTimeout(() => {
+        cleanup();
+        reject(new Error('JSONP timeout'));
+      }, 10000);
+
+      function cleanup() {
+        clearTimeout(timer);
+        delete window[cbName];
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+
+      window[cbName] = (data) => {
+        cleanup();
+        resolve(data);
+      };
+
+      const sep = url.includes('?') ? '&' : '?';
+      script.src = url + sep + 'callback=' + encodeURIComponent(cbName) + '&_t=' + Date.now();
+      script.onerror = () => {
+        cleanup();
+        reject(new Error('JSONP blocked/non-JS'));
+      };
+      document.body.appendChild(script);
+    });
+  }
+
+  function fetchViaXhr(url) {
+    return new Promise((resolve, reject) => {
+      try {
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', url, true);
+        xhr.timeout = 10000;
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            try {
+              resolve(JSON.parse(xhr.responseText));
+            } catch (parseErr) {
+              reject(new Error('Non-JSON: ' + (xhr.responseText || '').slice(0, 100)));
+            }
+          } else {
+            reject(new Error('XHR HTTP ' + xhr.status));
+          }
+        };
+        xhr.onerror = () => reject(new Error('XHR network/CORS error'));
+        xhr.ontimeout = () => reject(new Error('XHR timeout'));
+        xhr.send();
+      } catch (e) {
+        reject(e);
+      }
+    });
+  }
+
+  const baseUrl = `${API_URL}?sheet=${encodeURIComponent(sheetName)}`;
+  const fetchUrl = `${baseUrl}&_t=${Date.now()}`;
+  const errors = [];
+
+  // 1. Try fetch()
+  try {
+    const res = await fetch(fetchUrl, { cache: 'no-store', redirect: 'follow' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const rawText = await res.text();
+    const parsed = JSON.parse(rawText);
+    applyRows(parsed);
+    return;
+  } catch (e) {
+    errors.push('fetch: ' + (e && e.message ? e.message : String(e)));
+  }
+
+  // 2. Try JSONP
+  try {
+    const parsed = await fetchViaJsonp(baseUrl);
+    applyRows(parsed);
+    return;
+  } catch (e) {
+    errors.push('jsonp: ' + (e && e.message ? e.message : String(e)));
+  }
+
+  // 3. Try XHR
+  try {
+    const parsed = await fetchViaXhr(fetchUrl);
+    applyRows(parsed);
+    return;
+  } catch (e) {
+    errors.push('xhr: ' + (e && e.message ? e.message : String(e)));
+  }
+
+  // 4. Try cached prices
+  try {
+    const cached = localStorage.getItem(cacheKey);
+    if (cached) {
+      applyRows(JSON.parse(cached));
+      heroSubEl.textContent = `Offline cache: ${activeSheetName} (live API unreachable on mobile)`;
+      return;
+    }
+  } catch (e) {}
+
+  const detail = errors.join(' | ');
+  const isLoginRedirect = /accounts\.google\.com|ServiceLogin|<!doctype html|<html/i.test(detail);
+  const msg = isLoginRedirect
+    ? 'Google returned a sign-in/HTML page instead of JSON. In Apps Script, set <b>Who has access: Anyone</b> and redeploy.'
+    : 'Mobile blocked the live API request. You can tap <b>Import CSV/JSON</b> to load prices manually, or host this HTML on an <b>https://</b> URL.';
+  showLoadError(`${msg}<br><span style="font-family:monospace;font-size:11px;color:#475569;">Detail: ${detail.replace(/</g, '&lt;')}</span>`);
+}
+
+function renderSheetTabs(availableSheets = DEFAULT_SHEET_TABS) {
+  sheetTabsEl.innerHTML = '';
+  availableSheets.forEach((sName) => {
+    const tab = document.createElement('div');
+    const isActive = (activeSheetName.toLowerCase() === sName.toLowerCase());
+    tab.className = 'sheet-tab' + (isActive ? ' active' : '');
+    tab.textContent = sName;
+    tab.addEventListener('click', () => {
+      if (activeSheetName !== sName) {
+        loadSheetData(sName);
+      }
+    });
+    sheetTabsEl.appendChild(tab);
+  });
+}
+
+function money(n){
+  return '₹' + n.toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+function calcRow(row){
+  const gross = row.price * row.qty;
+  const discount = (isRegularSheet && row.type === 'CD') ? Math.round(gross*0.02*100)/100 : 0;
+  const taxable = gross - discount;
+  const gst = Math.round(taxable*0.05*100)/100;
+  return taxable + gst;
+}
+
+function render(){
+  const term = searchTerm.trim().toLowerCase();
+  let visible = state.filter(r => r.name.toLowerCase().includes(term));
+  if(filterMode === 'ordered') visible = visible.filter(r => r.qty > 0);
+
+  listEl.innerHTML = '';
+  noResultsEl.style.display = visible.length ? 'none' : 'block';
+  if (!visible.length) noResultsEl.textContent = 'No matching products found in this tab';
+
+  visible.forEach(row => {
+    const idx = state.indexOf(row);
+    const total = calcRow(row);
+    const card = document.createElement('div');
+    card.className = 'card' + (row.qty > 0 ? ' active-order' : '');
+    card.innerHTML = `
+      <div class="card-top">
+        <div>
+          <div class="sku-name">${row.name}</div>
+          <div class="sku-code">${row.code || ''}</div>
+        </div>
+        <div class="sku-price">${money(row.price)}</div>
+      </div>
+      <div class="card-controls">
+        <div class="qty-wrap">
+          <button data-act="dec" data-idx="${idx}">−</button>
+          <input type="number" min="0" value="${row.qty || ''}" placeholder="0" data-idx="${idx}" data-act="qty">
+          <button data-act="inc" data-idx="${idx}">+</button>
+        </div>
+        ${isRegularSheet ? `
+        <div class="type-toggle">
+          <button data-idx="${idx}" data-type="STD" class="${row.type==='STD'?'selected':''}">STD</button>
+          <button data-idx="${idx}" data-type="CD" class="${row.type==='CD'?'selected':''}">CD 2%</button>
+        </div>
+        ` : ''}
+      </div>
+      <div class="card-total">
+        <span>Row total</span>
+        <b>${money(total)}</b>
+      </div>
+    `;
+    listEl.appendChild(card);
+  });
+
+  listEl.querySelectorAll('[data-act="qty"]').forEach(el=>{
+    el.addEventListener('input', e=>{
+      const idx = +e.target.dataset.idx;
+      state[idx].qty = Math.max(0, parseFloat(e.target.value) || 0);
+      renderSummary();
+      updateCardTotal(idx);
+    });
+  });
+  listEl.querySelectorAll('[data-act="inc"], [data-act="dec"]').forEach(el=>{
+    el.addEventListener('click', e=>{
+      const idx = +e.target.dataset.idx;
+      const delta = e.target.dataset.act === 'inc' ? 1 : -1;
+      state[idx].qty = Math.max(0, (state[idx].qty || 0) + delta);
+      render();
+    });
+  });
+  if (isRegularSheet) {
+    listEl.querySelectorAll('[data-type]').forEach(el=>{
+      el.addEventListener('click', e=>{
+        const idx = +e.target.dataset.idx;
+        state[idx].type = e.target.dataset.type;
+        render();
+      });
+    });
+  }
+
+  renderSummary();
+}
+
+function updateCardTotal(idx){
+  const row = state[idx];
+  const total = calcRow(row);
+  const cardEls = listEl.querySelectorAll('.card');
+  cardEls.forEach(card=>{
+    const inp = card.querySelector('[data-act="qty"]');
+    if(inp && +inp.dataset.idx === idx){
+      card.querySelector('.card-total b').textContent = money(total);
+      card.classList.toggle('active-order', row.qty > 0);
+    }
+  });
+}
+
+function renderSummary(){
+  let exact = 0, orderedCount = 0;
+  state.forEach(row=>{
+    if(row.qty > 0){ orderedCount++; exact += calcRow(row); }
+  });
+  document.getElementById('exactTotal').textContent = money(exact);
+  document.getElementById('skuLine').textContent = `${orderedCount} of ${state.length} SKUs in order`;
+  document.getElementById('orderedCount').textContent = `${orderedCount} item${orderedCount===1?'':'s'}`;
+  const rounded = Math.round(exact + 1e-9);
+  document.getElementById('grandTotal').textContent = '₹' + rounded.toLocaleString('en-IN');
+}
+
+document.getElementById('searchBox').addEventListener('input', e=>{
+  searchTerm = e.target.value;
+  render();
+});
+document.getElementById('clearSearch').addEventListener('click', ()=>{
+  searchTerm = '';
+  document.getElementById('searchBox').value = '';
+  render();
+});
+document.querySelectorAll('.chip').forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    filterMode = chip.dataset.filter;
+    render();
+  });
+});
+
+function generateOrderPDFBytes() {
+  const ordered = state.filter(r => r.qty > 0);
+  
+  // Page dimensions: A4 Portrait (595.28 x 841.89 pt)
+  const pageW = 595.28;
+  const pageH = 841.89;
+  const margin = 32;
+  const contentW = pageW - margin * 2; // 531.28 pt
+  
+  // Helper to sanitize text for WinAnsi PDF strings
+  // Note: Standard PDF Type1 Helvetica doesn't have the Rupee symbol (U+20B9), so we use "Rs. " for crisp, copy-safe text
+  function pdfText(str) {
+    return String(str || '')
+      .replace(/₹/g, 'Rs. ')
+      .replace(/[^ -~]/g, '')
+      .replace(/\\/g, '\\\\')
+      .replace(/\(/g, '\\(')
+      .replace(/\)/g, '\\)');
+  }
+  
+  function fmtAmt(n) {
+    return 'Rs. ' + n.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  }
+
+  // Approximate character width in Helvetica (pt) for right/center alignment
+  function textWidth(str, fontSize, isBold) {
+    const clean = String(str || '').replace(/₹/g, 'Rs. ');
+    let w = 0;
+    for (let i = 0; i < clean.length; i++) {
+      const c = clean[i];
+      if ('iIl1.,:;|! '.includes(c)) w += 0.28;
+      else if ('mwMW@%'.includes(c)) w += 0.82;
+      else if (c >= 'A' && c <= 'Z') w += 0.66;
+      else if (c >= '0' && c <= '9') w += 0.56;
+      else w += 0.52;
+    }
+    return w * fontSize * (isBold ? 1.05 : 1.0);
+  }
+
+  const pages = [];
+  let ops = [];
+
+  function drawRect(x, yTop, w, h, fillRgb, strokeRgb, lineWidth = 0.75) {
+    const yBottom = pageH - yTop - h;
+    ops.push('q');
+    if (fillRgb) {
+      ops.push(`${fillRgb[0]} ${fillRgb[1]} ${fillRgb[2]} rg`);
+    }
+    if (strokeRgb) {
+      ops.push(`${strokeRgb[0]} ${strokeRgb[1]} ${strokeRgb[2]} RG`);
+      ops.push(`${lineWidth} w`);
+    }
+    ops.push(`${x.toFixed(2)} ${yBottom.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re`);
+    if (fillRgb && strokeRgb) ops.push('B');
+    else if (fillRgb) ops.push('f');
+    else if (strokeRgb) ops.push('S');
+    ops.push('Q');
+  }
+
+  function drawLine(x1, y1Top, x2, y2Top, strokeRgb, lineWidth = 0.75) {
+    const y1 = pageH - y1Top;
+    const y2 = pageH - y2Top;
+    ops.push('q');
+    ops.push(`${strokeRgb[0]} ${strokeRgb[1]} ${strokeRgb[2]} RG`);
+    ops.push(`${lineWidth} w`);
+    ops.push(`${x1.toFixed(2)} ${y1.toFixed(2)} m ${x2.toFixed(2)} ${y2.toFixed(2)} l S`);
+    ops.push('Q');
+  }
+
+  function drawString(text, x, yBaselineTop, fontSize, isBold, rgb, align = 'left') {
+    const clean = pdfText(text);
+    const w = textWidth(text, fontSize, isBold);
+    let drawX = x;
+    if (align === 'center') drawX = x - w / 2;
+    else if (align === 'right') drawX = x - w;
+    const drawY = pageH - yBaselineTop;
+    const fontKey = isBold ? '/F2' : '/F1';
+    ops.push('BT');
+    ops.push(`${fontKey} ${fontSize} Tf`);
+    ops.push(`${rgb[0]} ${rgb[1]} ${rgb[2]} rg`);
+    ops.push(`${drawX.toFixed(2)} ${drawY.toFixed(2)} Td`);
+    ops.push(`(${clean}) Tj`);
+    ops.push('ET');
+  }
+
+  // Colors (normalized RGB)
+  const C_TEAL_DARK = [0.09, 0.24, 0.30];   // #173D4C
+  const C_WHITE     = [1, 1, 1];
+  const C_MINT      = [0.50, 0.80, 0.77];   // #80CBC4
+  const C_HEAD_BG   = [0.92, 0.94, 0.96];   // #EAF0F5
+  const C_BORDER    = [0.72, 0.77, 0.80];   // #B8C5CC
+  const C_INK       = [0.15, 0.20, 0.22];   // #263238
+  const C_TOTAL_BG  = [0.96, 0.96, 0.97];   // #F4F6F8
+  const C_RED       = [0.83, 0.18, 0.18];   // #D32F2F
+  const C_TEAL_TXT  = [0.00, 0.47, 0.42];   // #00796B
+  const C_GOLD_BG   = [0.95, 0.85, 0.64];   // #F1D9A2
+  const C_GOLD_BDR  = [0.77, 0.55, 0.16];   // #C58B2A
+  const C_GOLD_TXT  = [0.16, 0.12, 0.02];   // #2A1E06
+
+  // Column boundaries (total width = 531.28)
+  // Sl No (38) | Product Code (105) | Product Name (238.28) | Qty (55) | Value (95)
+  const colX = [
+    margin,
+    margin + 38,
+    margin + 143,
+    margin + 381.28,
+    margin + 436.28,
+    margin + contentW
+  ];
+
+  function drawHeaderBanner(yStart) {
+    const bannerH = 54;
+    drawRect(margin, yStart, contentW, bannerH, C_TEAL_DARK, null);
+    const displayTitle = 'CAMPCO ORDER' + (activeSheetName ? ` (${activeSheetName.toUpperCase()})` : '');
+    drawString(displayTitle, margin + 14, yStart + 23, 15, true, C_WHITE, 'left');
+
+    const today = new Date();
+    const dateStr = 'Date: ' + today.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    drawString(dateStr, margin + 14, yStart + 41, 10, true, C_MINT, 'left');
+
+    const partyName = (document.getElementById('partyName')?.value || '').trim().slice(0, 30);
+    const partyPlace = (document.getElementById('partyPlace')?.value || '').trim().slice(0, 15);
+    const headerInfo = [];
+    if (partyName) headerInfo.push('Party: ' + partyName);
+    if (partyPlace) headerInfo.push('Place: ' + partyPlace);
+    if (headerInfo.length) {
+      drawString(headerInfo.join('   |   '), margin + contentW - 14, yStart + 32, 10.5, true, C_WHITE, 'right');
+    }
+    return yStart + bannerH + 10;
+  }
+
+  function drawTableHeader(yStart) {
+    const h = 28;
+    drawRect(margin, yStart, contentW, h, C_HEAD_BG, C_BORDER, 0.75);
+    for (let i = 1; i < colX.length - 1; i++) {
+      drawLine(colX[i], yStart, colX[i], yStart + h, C_BORDER, 0.75);
+    }
+    const base = yStart + 18;
+    drawString('Sl No', (colX[0] + colX[1]) / 2, base, 9.5, true, C_INK, 'center');
+    drawString('Product Code', (colX[1] + colX[2]) / 2, base, 9.5, true, C_INK, 'center');
+    drawString('Product Name', colX[2] + 8, base, 9.5, true, C_INK, 'left');
+    drawString('Qty', (colX[3] + colX[4]) / 2, base, 9.5, true, C_INK, 'center');
+    drawString('Value', colX[5] - 8, base, 9.5, true, C_INK, 'right');
+    return yStart + h;
+  }
+
+  let curY = drawHeaderBanner(margin);
+  curY = drawTableHeader(curY);
+
+  const rowH = 25;
+  let totalBasic = 0, cdAmount = 0, totalQty = 0;
+
+  ordered.forEach((row, i) => {
+    if (curY + rowH > pageH - margin - 130) {
+      pages.push(ops.join('\n'));
+      ops = [];
+      curY = drawTableHeader(margin);
+    }
+    const basic = row.price * row.qty;
+    totalBasic += basic;
+    if (isRegularSheet && row.type === 'CD') cdAmount += basic * 0.02;
+    totalQty += Number(row.qty) || 0;
+
+    let name = row.name.trim();
+    if (name.length > 36) name = name.slice(0, 36);
+
+    drawRect(margin, curY, contentW, rowH, C_WHITE, C_BORDER, 0.6);
+    for (let c = 1; c < colX.length - 1; c++) {
+      drawLine(colX[c], curY, colX[c], curY + rowH, C_BORDER, 0.6);
+    }
+
+    const base = curY + 16.5;
+    drawString(String(i + 1), (colX[0] + colX[1]) / 2, base, 9.5, false, C_INK, 'center');
+    // Bold selectable Product Code so it is effortless to highlight & copy
+    drawString(row.code || '', (colX[1] + colX[2]) / 2, base, 10, true, C_INK, 'center');
+    drawString(name, colX[2] + 8, base, 9.5, false, C_INK, 'left');
+    drawString(String(row.qty), (colX[3] + colX[4]) / 2, base, 9.5, true, C_INK, 'center');
+    drawString(fmtAmt(basic), colX[5] - 8, base, 9.5, false, C_INK, 'right');
+
+    curY += rowH;
+  });
+
+  // Summary block
+  const summaryH = isRegularSheet ? 120 : 94;
+  if (curY + summaryH + 10 > pageH - margin) {
+    pages.push(ops.join('\n'));
+    ops = [];
+    curY = margin;
+  } else {
+    curY += 10;
+  }
+
+  const taxable = totalBasic - cdAmount;
+  const gstAmount = taxable * 0.05;
+  const roundedGrand = Math.round((taxable + gstAmount) + 1e-9);
+  const sumRowH = 25;
+
+  // TOTAL row
+  drawRect(margin, curY, contentW, sumRowH, C_TOTAL_BG, C_BORDER, 0.75);
+  drawLine(colX[3], curY, colX[3], curY + sumRowH, C_BORDER, 0.75);
+  drawLine(colX[4], curY, colX[4], curY + sumRowH, C_BORDER, 0.75);
+  drawString('TOTAL', colX[2] + 8, curY + 16.5, 9.5, true, C_INK, 'left');
+  drawString(String(totalQty), (colX[3] + colX[4]) / 2, curY + 16.5, 9.5, true, C_INK, 'center');
+  drawString(fmtAmt(totalBasic), colX[5] - 8, curY + 16.5, 9.5, true, C_INK, 'right');
+  curY += sumRowH;
+
+  // CD 2% row (Regular sheet only)
+  if (isRegularSheet) {
+    drawRect(margin, curY, contentW, sumRowH, C_WHITE, C_BORDER, 0.75);
+    drawLine(colX[4], curY, colX[4], curY + sumRowH, C_BORDER, 0.75);
+    drawString('CD 2%', colX[2] + 8, curY + 16.5, 9.5, true, C_RED, 'left');
+    drawString('-' + fmtAmt(cdAmount), colX[5] - 8, curY + 16.5, 9.5, true, C_RED, 'right');
+    curY += sumRowH;
+  }
+
+  // GST 5% row
+  drawRect(margin, curY, contentW, sumRowH, C_WHITE, C_BORDER, 0.75);
+  drawLine(colX[4], curY, colX[4], curY + sumRowH, C_BORDER, 0.75);
+  drawString('GST 5%', colX[2] + 8, curY + 16.5, 9.5, true, C_TEAL_TXT, 'left');
+  drawString('+' + fmtAmt(gstAmount), colX[5] - 8, curY + 16.5, 9.5, true, C_TEAL_TXT, 'right');
+  curY += sumRowH;
+
+  // GRAND TOTAL row
+  const grandH = 32;
+  drawRect(margin, curY, contentW, grandH, C_GOLD_BG, C_GOLD_BDR, 1.2);
+  drawLine(colX[4], curY, colX[4], curY + grandH, C_GOLD_BDR, 1.2);
+  drawString('GRAND TOTAL', colX[2] + 8, curY + 21, 12, true, C_GOLD_TXT, 'left');
+  drawString('Rs. ' + roundedGrand.toLocaleString('en-IN'), colX[5] - 8, curY + 21, 12, true, C_GOLD_TXT, 'right');
+
+  pages.push(ops.join('\n'));
+
+  // Assemble valid PDF 1.4 binary structure
+  const objects = [];
+  function addObj(content) {
+    objects.push(content);
+    return objects.length; // 1-based object ID
+  }
+
+  const catalogId = addObj(''); // placeholder 1
+  const pagesId = addObj('');   // placeholder 2
+  const fontRegId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  const fontBoldId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+
+  const pageIds = [];
+  pages.forEach(streamContent => {
+    const contentId = addObj(`<< /Length ${streamContent.length} >>\nstream\n${streamContent}\nendstream`);
+    const pageId = addObj(
+      `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${pageW} ${pageH}] ` +
+      `/Resources << /Font << /F1 ${fontRegId} 0 R /F2 ${fontBoldId} 0 R >> >> ` +
+      `/Contents ${contentId} 0 R >>`
+    );
+    pageIds.push(pageId);
+  });
+
+  objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+  objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map(id => id + ' 0 R').join(' ')}] /Count ${pageIds.length} >>`;
+
+  let pdf = '%PDF-1.4\n';
+  const offsets = [0];
+  objects.forEach((obj, idx) => {
+    offsets.push(pdf.length);
+    pdf += `${idx + 1} 0 obj\n${obj}\nendobj\n`;
+  });
+
+  const xrefPos = pdf.length;
+  pdf += `xref\n0 ${objects.length + 1}\n`;
+  pdf += '0000000000 65535 f \n';
+  for (let i = 1; i <= objects.length; i++) {
+    pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+  }
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+
+  const bytes = new Uint8Array(pdf.length);
+  for (let i = 0; i < pdf.length; i++) {
+    bytes[i] = pdf.charCodeAt(i) & 0xFF;
+  }
+  return bytes;
+}
+
+async function shareOrderAsPDF(){
+  const ordered = state.filter(r => r.qty > 0);
+  if(!ordered.length){ alert('No products in the order.'); return; }
+
+  const pdfBytes = generateOrderPDFBytes();
+  const partyRaw = (document.getElementById('partyName')?.value || '').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+  const fileName = partyRaw ? `CAMPCO_Order_${partyRaw}.pdf` : 'CAMPCO_Order.pdf';
+  const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+  const file = new File([blob], fileName, { type: 'application/pdf' });
+  const pdfUrl = URL.createObjectURL(blob);
+
+  if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+    try{
+      await navigator.share({title:'CAMPCO Order', files:[file]});
+      return;
+    }catch(e){
+      if(e && e.name === 'AbortError') return;
+    }
+  }
+
+  const overlay = document.getElementById('shareImageOverlay');
+  const preview = document.getElementById('shareImagePreview');
+  preview.src = pdfUrl;
+  overlay.style.display = 'flex';
+
+  document.getElementById('shareImageBtn').onclick = async ()=>{
+    try{
+      if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+        await navigator.share({title:'CAMPCO Order', files:[file]});
+      }else{
+        const a = document.createElement('a');
+        a.href = pdfUrl;
+        a.download = fileName;
+        a.click();
+      }
+    }catch(e){}
+  };
+}
+
+document.getElementById('shareOrderBtn').addEventListener('click', shareOrderAsPDF);
+document.getElementById('closeShareImage').addEventListener('click', ()=>{
+  document.getElementById('shareImageOverlay').style.display='none';
+});
+
+loadSheetData('Regular');
+</script>
+</body>
+</html>
